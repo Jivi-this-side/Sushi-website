@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Suzee </title>
+  <link rel="icon" type="image/x-icon" href="./assets/sushi.svg">
+
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Noto+Serif+JP:wght@300;400;600;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="Style.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+  <!-- Japanese Wave Pattern Background -->
+  <div class="wave-pattern"></div>
+  
+  <!-- Sakura Petals -->
+  <div id="sakura-container"></div>
+  
+  <!-- Grain Texture -->
+  <canvas id="grain"></canvas>
+
+  <!-- Cursor -->
+  <div class="cursor"></div>
+  <div class="cursor-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-kanji">寿司</div>
+        <div class="logo-text">
+          <span>Sushi</span>
+          <span>Universe</span>
+        </div>
+      </div>
+
+      <div class="nav-menu">
+        <a href="#home" class="nav-item">
+          <span class="nav-num"></span>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="#menu" class="nav-item">
+          <span class="nav-num"></span>
+          <span class="nav-label">Menu</span>
+        </a>
+        <a href="#experience" class="nav-item">
+          <span class="nav-num"></span>
+          <span class="nav-label">Experience</span>
+        </a>
+        <a href="#contact" class="nav-item">
+          <span class="nav-num"></span>
+          <span class="nav-label">Contact</span>
+        </a>
+      </div>
+
+      <button class="nav-cta">
+        <span >Reserve</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" >
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <!-- Japanese Brush Stroke -->
+    <svg class="brush-stroke" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <path d="M0,400 Q300,200 600,400 T1200,400" fill="none" stroke="url(#brushGradient)" stroke-width="3" opacity="0.1"/>
+      <defs>
+        <linearGradient id="brushGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ff0066" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#ff0066" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#ff0066" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Character -->
+    <div class="hero-character">
+      <svg id="zaemon" viewBox="0 0 245.1 296.1">
+        <path fill="#8675B4" d="M49.2 193.6s-4.2 58.2 2 82.1l.5 3s-7.6 4.5-7.2 6.6 20.2-1.1 20.2-5.6c0-1.9-1.2-1.9-1.2-1.9S82 259.4 88.7 253s21.6-18.2 21.6-18.2 16.6 12.5 26.3 22c9.6 9.5 19 19.8 19 19.8s-1.9 2-1.9 3.5 4.6 3.3 9.6 4c5 .7 10.5 1.9 10.5.2s-6.8-5.4-6.8-5.4 3.8-27.9 3.8-42.8c0-14.9-1.1-29.7-1.1-29.7L151.9 194"/>
+        <path fill="#F7BCAB" d="m46.1 177.7-9.7 6.9s-20.5-19.8-21.2-22c0 0 .8-2.6 4.4-6.6 3.6-4 20.6-21.1 23.9-24.4 3.4-3.3 8.6-7.6 8.6-7.6l7.5.6 49.6-5.4 62.5.3s7 8.8 9.8 13c2.8 4.1 20 32.3 20 32.3s-6.7 7.6-10.6 11.7c-3.9 4.1-8 7-8 7s-1.6-4.4-9.2-7c0 0 3.9-6.1 3.9-7.2 0-1-11.5-10.1-11.5-10.1l2.1 18.5c-.3-.7-8.3 4.9-8.3 4.9s-24.1-18.3-25.4-18.3c-1.3 0-6.1 5.9-5.6 10.5l24.4 17.4-.6 1s-31.7.4-48.9.4-54.5-.8-54.5-.8.2-19.4 1-27.1l-8.1 3.7 3.9 8.3z"/>
+        <path fill="#F7BCAB" stroke="#231815" stroke-miterlimit="10" stroke-width="1.5" d="M58.9 124.6s-42.2-.6-42.3-33.8c0-18.9 25.2-35.2 25.2-35.2s-5.7-41.9-4-41.9c1.6 0 31.4 29.2 31.4 29.2S83 37.4 113 37.4c23.6 0 39.1 4.9 39.1 4.9s28.4-28 29.1-27.7c.8.4-1.2 40.9-1.2 40.9s19.2 9.8 19.2 31.3-20.8 35.2-47 39.1"/>
+        <path fill="#F7BCAB" stroke="#231815" stroke-miterlimit="10" stroke-width="1.5" d="M56.6 112.2c0-10.5 7.6-25.2 22.8-25.2s28 12.6 31.7 12.6 15.2-10 25.2-10 19.8 8.9 19.8 21-6.9 23.6-21.4 23.6-18.1-11.1-28.3-11.1-13.5 11.1-29.4 11.1-20.4-12.2-20.4-22z"/>
+        <circle cx="80.8" cy="111.3" r="7.9" fill="#813C00" stroke="#231815" stroke-miterlimit="10" stroke-width="1.5"/>
+        <circle cx="133.2" cy="111.3" r="5.1" fill="#813C00" stroke="#231815" stroke-miterlimit="10" stroke-width="1.5"/>
+        <g id="Eyes">
+          <circle cx="61.3" cy="82.7" r="4.8" fill="#231815"/>
+          <circle cx="149.9" cy="78.1" r="7.6" fill="#231815"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      
+
+      <h1 class="hero-title">
+        <span class="title-kanji">寿司</span>
+        <span class="title-main">
+          <span class="word">Sushi</span>
+          <span class="word">Universe</span>
+        </span>
+      </h1>
+
+      <p class="hero-desc">
+        Where centuries-old tradition meets contemporary artistry.<br/>
+        An omakase experience crafted by Master Chef Takeshi.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary">
+          <span>Explore Omakase</span>
+          <div class="btn-arrow">→</div>
+        </button>
+        <button class="btn-ghost">
+          <div class="btn-icon">▶</div>
+          <span>Watch Our Story</span>
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">15</div>
+          <div class="stat-label">Years Master Chef</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">⭐ 5.0</div>
+          <div class="stat-label">Michelin Guide</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Seasonal Courses</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="philosophy">
+    <div class="container">
+      <div class="phil-grid">
+        <div class="phil-content">
+          <span class="section-label">Our Philosophy</span>
+          <h2 class="section-title">
+            Omotenashi<br/>
+            <span class="title-jp">おもてなし</span>
+          </h2>
+          <p class="phil-text">
+            The art of wholehearted hospitality. Every detail, from the temperature of the rice to the angle of the cut, embodies our dedication to perfection and respect for ingredients.
+          </p>
+          <div class="phil-features">
+            <div class="phil-item">
+              <div class="phil-icon">🌊</div>
+              <div>
+                <h4>Fresh Daily</h4>
+                <p>Sourced from Tsukiji Market every morning</p>
+              </div>
+            </div>
+            <div class="phil-item">
+              <div class="phil-icon">🎌</div>
+              <div>
+                <h4>Traditional Methods</h4>
+                <p>Edomae technique passed through generations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phil-image">
+          <div class="image-card">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+              <div class="chef-info">
+                <div class="chef-avatar">👨‍🍳</div>
+                <div>
+                  <h4>Chef Buri Buri Zaemon</h4>
+                  <p>15 years at Nohara's, Kasukabe</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Belt Conveyor -->
+  <section class="conveyor" id="menu">
+    <div class="container-full">
+      <div class="section-header">
+        <span class="section-label">Today's Selection</span>
+        <h2 class="section-title">
+          The Omote Conveyor
+          <span class="title-jp">回転寿司</span>
+        </h2>
+      </div>
+
+      <div class="belt-wrapper">
+        <div class="belt-track">
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi.svg" alt="Sake Nigiri">
+            </div>
+            <div class="sushi-info">
+              <h4>Sake Nigiri</h4>
+              <p class="price">¥1,400</p>
+            </div>
+          </div>
+
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi-2.svg" alt="Tuna">
+            </div>
+            <div class="sushi-info">
+              <h4>Maguro</h4>
+              <p class="price">¥1,600</p>
+            </div>
+          </div>
+
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi-3.svg" alt="Avocado">
+            </div>
+            <div class="sushi-info">
+              <h4>Avocado Roll</h4>
+              <p class="price">¥1,200</p>
+            </div>
+          </div>
+
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi-4.svg" alt="Kimbap">
+            </div>
+            <div class="sushi-info">
+              <h4>Kimbap</h4>
+              <p class="price">¥1,000</p>
+            </div>
+          </div>
+
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi-5.svg" alt="Dragon">
+            </div>
+            <div class="sushi-info">
+              <h4>Dragon Roll</h4>
+              <p class="price">¥1,800</p>
+            </div>
+          </div>
+
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi-6.svg" alt="Rainbow">
+            </div>
+            <div class="sushi-info">
+              <h4>Rainbow Roll</h4>
+              <p class="price">¥1,600</p>
+            </div>
+          </div>
+
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi-7.svg" alt="Sashimi">
+            </div>
+            <div class="sushi-info">
+              <h4>Sashimi</h4>
+              <p class="price">¥2,200</p>
+            </div>
+          </div>
+
+          <div class="sushi-item">
+            <div class="sushi-plate">
+              <svg viewBox="0 0 100 100">
+                <ellipse cx="50" cy="75" rx="48" ry="18" fill="#e2e8f0"/>
+                <ellipse cx="50" cy="70" rx="45" ry="15" fill="white" stroke="#cbd5e1" stroke-width="0.5"/>
+              </svg>
+              <img src="./assets/sushi-8.svg" alt="Bowl">
+            </div>
+            <div class="sushi-info">
+              <h4>Poke Bowl</h4>
+              <p class="price">¥1,500</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Omakase Experience -->
+<section class="omakase" id="experience">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="section-label">Chef's Selection</span>
+      <h2 class="section-title">
+        Omakase Experience
+        <span class="title-jp">お任せ</span>
+      </h2>
+      <p class="section-desc">
+        Trust our chef to curate a personalized journey through seasonal ingredients
+      </p>
+    </div>
+
+    <div class="scroll-container snap-x">
+      <div class="card-wrapper">
+        <!-- Card 1 -->
+        <div class="sushi-card" data-item="sake-nigiri">
+          <div class="hover-cover"></div>
+          <img src="https://images.unsplash.com/photo-1712192644058-092c39b36b6f?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dHVuYSUyMHN1c2hpfGVufDB8fDB8fHww" alt="Sake Nigiri" loading="lazy">
+          <h3>Sake Nigiri</h3>
+          <p class="price">$14</p>
+          <div class="details">Fresh Norwegian salmon, aged shari rice, micro shiso 🍣</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="sushi-card" data-item="tuna-deluxe">
+          <div class="hover-cover"></div>
+          <img src="https://images.unsplash.com/photo-1665186771105-eae82c52cab8?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHR1bmElMjBzdXNoaXxlbnwwfHwwfHx8MA%3D%3D" alt="Tuna Deluxe" loading="lazy">
+          <h3>Tuna Deluxe</h3>
+          <p class="price">$18</p>
+          <div class="details">Chu-toro belly, house ponzu, wasabi flower</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="sushi-card" data-item="uni">
+          <div class="hover-cover"></div>
+          <img src="https://images.unsplash.com/photo-1735102087262-0f5316dfb666?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fG90b3JvfGVufDB8fDB8fHww" alt="Uni" loading="lazy">
+          <h3>Uni Gunkan</h3>
+          <p class="price">$22</p>
+          <div class="details">Hokkaido sea urchin, nori wrap, yuzu kosho</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="sushi-card" data-item="otoro">
+          <div class="hover-cover"></div>
+          <img src="https://images.unsplash.com/photo-1666599207724-920500fc26ca?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8b3Rvcm98ZW58MHx8MHx8fDA%3D" alt="Otoro" loading="lazy">
+          <h3>Otoro</h3>
+          <p class="price">$28</p>
+          <div class="details">Bluefin fatty tuna, warm shari, nikiri soy</div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="sushi-card" data-item="yellowtail">
+          <div class="hover-cover"></div>
+          <img src="https://images.unsplash.com/photo-1633805232262-0883751bbc2b?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG90b3JvfGVufDB8fDB8fHww" alt="Yellowtail" loading="lazy">
+          <h3>Hamachi</h3>
+          <p class="price">$16</p>
+          <div class="details">Yellowtail collar, ginger, momiji oroshi</div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="sushi-card" data-item="eel">
+          <div class="hover-cover"></div>
+          <img src="https://images.unsplash.com/photo-1682568514240-fa229b2d1f27?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8dW5hZ2l8ZW58MHx8MHx8fDA%3D" alt="Unagi" loading="lazy">
+          <h3>Unagi</h3>
+          <p class="price">$20</p>
+          <div class="details">Freshwater eel, kabayaki glaze, sansho pepper</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Reservation -->
+  <section class="reservation" id="contact">
+    <div class="container">
+      <div class="res-grid">
+        <div class="res-info">
+          <span class="section-label">Visit Us</span>
+          <h2 class="section-title">Reserve Your<br/>Experience</h2>
+          
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-icon">📍</div>
+              <div>
+                <h4>Location</h4>
+                <p>123 Sakura Street, Tokyo District</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon">🕐</div>
+              <div>
+                <h4>Hours</h4>
+                <p>Tue-Sun: 5:00 PM - 11:00 PM</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon">📞</div>
+              <div>
+                <h4>Reservations</h4>
+                <p>+81 (3) 1234-5678</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-form-wrap">
+          <form class="res-form" id="reservationForm">
+            <div class="form-field">
+              <label>Full Name</label>
+              <input type="text" required>
+            </div>
+            <div class="form-field">
+              <label>Email Address</label>
+              <input type="email" required>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Date</label>
+                <input type="date" required>
+              </div>
+              <div class="form-field">
+                <label>Time</label>
+                <input type="time" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Guests</label>
+              <select required>
+                <option value="">Select number</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5+">5+ Guests</option>
+              </select>
+            </div>
+            <button type="submit" class="form-submit">
+              <span>Reserve Table</span>
+              <div class="btn-arrow">→</div>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-kanji">寿司</div>
+            <div>Sushi Universe</div>
+          </div>
+          <p>Award-winning omakase experience in the heart of Tokyo</p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Navigate</h4>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sushi Universe. Crafted with precision.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="Script.js"></script>
+</body>
+</html>
